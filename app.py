@@ -2,11 +2,10 @@ import os
 
 from flask import Flask, render_template, url_for
 from flask_jwt_extended import JWTManager
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
 from werkzeug.exceptions import HTTPException
 
 from database import close_connection
+from limiter import limiter
 from routes.filmes import filmes_bp
 from routes.login import login_bp
 from routes.usuarios import usuarios_bp
@@ -22,12 +21,8 @@ app.teardown_appcontext(close_connection)
 app.config['JWT_SECRET_KEY'] = os.environ.get('JWT_SECRET_KEY', 'super secreta')
 jwt = JWTManager(app)
 
-# limita a quantidade de requisicoes por IP (evita forca bruta no login)
-limiter = Limiter(
-    get_remote_address,
-    app=app,
-    default_limits=["200 per day", "50 per hour"]
-)
+# liga o limiter (criado em limiter.py) a aplicacao
+limiter.init_app(app)
 
 # Indica onde fica a rota lógica e quando ela é acessada (prefix)
 

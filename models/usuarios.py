@@ -26,3 +26,20 @@ class Usuarios:
         if usuario and bcrypt.checkpw(senha.encode('utf-8'), usuario[2].encode('utf-8')):
             return usuario
         return None
+
+
+    # verifica se ja existe usuario com o email informado
+    def existe_email(self, email):
+        self._cursor.execute(
+            'SELECT id FROM usuarios WHERE email = %s',
+            (email,))
+        return self._cursor.fetchone() is not None
+
+
+    # insere o usuario com a senha em hash bcrypt e retorna o id gerado
+    def create(self, nome, email, senha):
+        senha_hash = bcrypt.hashpw(senha.encode('utf-8'), bcrypt.gensalt())
+        self._cursor.execute(
+            'INSERT INTO usuarios (nome, email, senha) VALUES (%s, %s, %s)',
+            (nome, email, senha_hash.decode('utf-8')))
+        return self._cursor.lastrowid

@@ -267,3 +267,21 @@ document.querySelector("#cadastrar_filme").addEventListener("click", async funct
 
   mostrar_mensagem(mensagem_cadastro, dados);
 });
+
+let mensagem_usuario = document.querySelector("#mensagem_usuario");
+
+document.querySelector("#cadastrar_usuario").addEventListener("click", async function () {
+  let resposta = await fetch("/usuarios/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      nome: document.querySelector("#novo_nome").value,
+      email: document.querySelector("#novo_email").value,
+      senha: document.querySelector("#nova_senha").value
+    })
+  });
+
+  let dados = await resposta.json();
+
+  mostrar_mensagem(mensagem_usuario, dados);
+});

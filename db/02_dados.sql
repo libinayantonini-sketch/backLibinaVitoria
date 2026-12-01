@@ -2,7 +2,7 @@ SET NAMES utf8mb4;
 USE api_filmes;
 
 -- Usuarios (o primeiro e o original do grupo; Ana e Bruno sao usuarios de exemplo)
---- Altera a senha cadastradabpara o formato criptografado hash bcrypt
+-- Altera a senha cadastrada para o formato criptografado hash bcrypt
 
 INSERT INTO usuarios (nome, email, senha) VALUES
 ('user', 'usuario@sistema.com', '$2b$12$ZKhHQBOQkB9/D73YH5.qXOh2mskCePpa2W8ASeIcwZEQuz7GMpTOO'),
