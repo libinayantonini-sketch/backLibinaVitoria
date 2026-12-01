@@ -2,7 +2,10 @@ FROM python:3.13.2-alpine3.21
 
 WORKDIR /app
 
-RUN pip install Flask mysql-connector-python
+# dependências de serviçoes e bibliotecas
+RUN pip install Flask mysql-connector-python \
+      Flask-JWT-Extended pydantic flask_pydantic \
+      bleach flask_limiter bcrypt
 
 COPY . .
 
