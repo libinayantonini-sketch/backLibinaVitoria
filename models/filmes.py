@@ -36,6 +36,15 @@ class Filmes:
         return self._jsonify(self._cursor.fetchall())
 
 
+    # insere um filme e retorna o id gerado
+    def create(self, titulo, ano, duracao, classificacao, sinopse, poster):
+        self._cursor.execute('''
+            INSERT INTO filmes (titulo, ano, duracao, classificacao, sinopse, poster)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        ''', (titulo, ano, duracao, classificacao, sinopse, poster))
+        return self._cursor.lastrowid
+
+
     def _jsonify(self, filmes):
         return [
             {

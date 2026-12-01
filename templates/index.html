@@ -11,6 +11,34 @@
   <body>
     <h1>API de Filmes</h1>
 
+    <h2>Login</h2>
+    email:
+    <input type="text" id="email" />
+    senha:
+    <input type="password" id="senha" />
+    <button id="entrar">Entrar</button>
+    <p id="mensagem_login"></p>
+
+    <h2>Cadastrar filme (apenas usuários logados)</h2>
+    <p>título: <input type="text" id="novo_titulo" /></p>
+    <p>ano: <input type="number" id="novo_ano" /></p>
+    <p>duração (min): <input type="number" id="novo_duracao" /></p>
+    <p>
+      classificação:
+      <select id="novo_classificacao">
+        <option>Livre</option>
+        <option>10</option>
+        <option>12</option>
+        <option>14</option>
+        <option>16</option>
+        <option>18</option>
+      </select>
+    </p>
+    <p>sinopse: <input type="text" id="novo_sinopse" /></p>
+    <p>poster (URL): <input type="text" id="novo_poster" /></p>
+    <button id="cadastrar_filme">Cadastrar</button>
+    <div id="mensagem_cadastro"></div>
+
     <h2>Buscar filme pelo título</h2>
     título:
     <input type="text" id="titulo" />
