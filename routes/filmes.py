@@ -3,6 +3,7 @@ from flask_jwt_extended import jwt_required
 from flask_pydantic import validate
 
 from database import get_connection
+from limiter import limiter
 from models.filmes import Filmes
 from pydantic_models.filmes import FilmeCreate
 
@@ -23,6 +24,7 @@ def busca_filmes():
 
 # POST /filmes -- insere um filme, apenas para usuarios logados (token JWT)
 @filmes_bp.route('/', methods=['POST'])
+@limiter.limit('10 per minute', error_message='Muitos cadastros seguidos. Tente novamente em 1 minuto.')
 @jwt_required()
 @validate()
 def cria_filme(body: FilmeCreate):
