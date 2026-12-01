@@ -29,6 +29,7 @@ services:
       DB_USER: api
       DB_PASSWORD: api123
       DB_NAME: api_filmes
+      JWT_SECRET_KEY: chave-super-secreta #Indica a chave para a confirmação do acesso do usuário na sessão
     volumes:
       - .:/app
     depends_on:
