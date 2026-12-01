@@ -194,3 +194,76 @@ botao_proxima.addEventListener("click", function () {
     mostrar_pagina_filmes();
   }
 });
+
+// ---------- Login e cadastro de filmes ----------
+
+let token = null;
+
+let mensagem_login = document.querySelector("#mensagem_login");
+let mensagem_cadastro = document.querySelector("#mensagem_cadastro");
+
+// mostra a mensagem de sucesso ou os erros devolvidos pela API
+function mostrar_mensagem(div, dados) {
+  div.innerHTML = "";
+
+  if (dados.validation_error) {
+    dados.validation_error.body_params.forEach(function (erro) {
+      div.appendChild(criar("p", erro.loc.join(".") + ": " + erro.msg));
+    });
+  } else if (dados.erro) {
+    div.appendChild(criar("p", dados.erro));
+  } else if (dados.msg) {
+    // mensagens de erro do token JWT
+    div.appendChild(criar("p", dados.msg));
+  } else {
+    div.appendChild(criar("p", dados.mensagem));
+  }
+}
+
+document.querySelector("#entrar").addEventListener("click", async function () {
+  let resposta = await fetch("/login/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: document.querySelector("#email").value.trim(),
+      senha: document.querySelector("#senha").value
+    })
+  });
+
+  let dados = await resposta.json();
+
+  if (dados.token) {
+    token = dados.token;
+    mostrar_mensagem(mensagem_login, { mensagem: "Logado como " + dados.nome });
+  } else {
+    token = null;
+    mostrar_mensagem(mensagem_login, dados);
+  }
+});
+
+document.querySelector("#cadastrar_filme").addEventListener("click", async function () {
+  if (token === null) {
+    mostrar_mensagem(mensagem_cadastro, { erro: "Faça login para cadastrar filmes." });
+    return;
+  }
+
+  let resposta = await fetch("/filmes/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({
+      titulo: document.querySelector("#novo_titulo").value,
+      ano: document.querySelector("#novo_ano").value,
+      duracao: document.querySelector("#novo_duracao").value,
+      classificacao: document.querySelector("#novo_classificacao").value,
+      sinopse: document.querySelector("#novo_sinopse").value,
+      poster: document.querySelector("#novo_poster").value
+    })
+  });
+
+  let dados = await resposta.json();
+
+  mostrar_mensagem(mensagem_cadastro, dados);
+});

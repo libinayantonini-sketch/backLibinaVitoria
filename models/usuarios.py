@@ -1,3 +1,6 @@
+import bcrypt
+
+
 class Usuarios:
 
 
@@ -12,3 +15,14 @@ class Usuarios:
             ('%' + nome + '%',))
         return [ { 'id': usuario[0], 'nome': usuario[1] }
                  for usuario in self._cursor.fetchall() ]
+
+
+    # retorna o usuario se o email existir e a senha conferir com o hash
+    def login(self, email, senha):
+        self._cursor.execute(
+            'SELECT id, nome, senha FROM usuarios WHERE email = %s',
+            (email,))
+        usuario = self._cursor.fetchone()
+        if usuario and bcrypt.checkpw(senha.encode('utf-8'), usuario[2].encode('utf-8')):
+            return usuario
+        return None

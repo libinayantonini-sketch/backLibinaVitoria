@@ -2,10 +2,12 @@ SET NAMES utf8mb4;
 USE api_filmes;
 
 -- Usuarios (o primeiro e o original do grupo; Ana e Bruno sao usuarios de exemplo)
+--- Altera a senha cadastradabpara o formato criptografado hash bcrypt
+
 INSERT INTO usuarios (nome, email, senha) VALUES
-('user', 'usuario@sistema.com', 'user123'),
-('Ana', 'ana@sistema.com', 'ana123'),
-('Bruno', 'bruno@sistema.com', 'bruno123');
+('user', 'usuario@sistema.com', '$2b$12$ZKhHQBOQkB9/D73YH5.qXOh2mskCePpa2W8ASeIcwZEQuz7GMpTOO'),
+('Ana', 'ana@sistema.com', '$2b$12$YzKA8Xk0iCeK3Fkx7D0i7OOcsYPk8o2RptA.u1Tg4drkThm5lG1pS'),
+('Bruno', 'bruno@sistema.com', '$2b$12$iE6dLlar67Bb/uhrFtMvA.9e/nzCBuWpziulQv/l8ILFTklo4lnwK');
 
 -- Filmes
 INSERT INTO filmes (titulo, ano, duracao, classificacao, sinopse, poster)
